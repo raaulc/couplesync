@@ -2,27 +2,38 @@ import SwiftUI
 import Shared
 
 struct ContentView: View {
-    @State private var showContent = false
+    @AppStorage("selectedTab") private var selectedTab = 0
+    
     var body: some View {
-        VStack {
-            Button("Click me!") {
-                withAnimation {
-                    showContent = !showContent
+        TabView(selection: $selectedTab) {
+            HomeView()
+                .tabItem {
+                    Image(systemName: "house")
+                    Text("Home")
                 }
-            }
-
-            if showContent {
-                VStack(spacing: 16) {
-                    Image(systemName: "swift")
-                        .font(.system(size: 200))
-                        .foregroundColor(.accentColor)
-                    Text("SwiftUI: \(Greeting().greet())")
+                .tag(0)
+            
+            CalendarView()
+                .tabItem {
+                    Image(systemName: "calendar")
+                    Text("Calendar")
                 }
-                .transition(.move(edge: .top).combined(with: .opacity))
-            }
+                .tag(1)
+            
+            TasksView()
+                .tabItem {
+                    Image(systemName: "checklist")
+                    Text("Tasks")
+                }
+                .tag(2)
+            
+            IdeasView()
+                .tabItem {
+                    Image(systemName: "lightbulb")
+                    Text("Ideas")
+                }
+                .tag(3)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .padding()
     }
 }
 

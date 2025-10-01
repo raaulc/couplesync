@@ -7,7 +7,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -18,7 +21,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.compose.saveable.rememberSaveable
 import com.example.couple_sync.ui.*
 
 class MainActivity : ComponentActivity() {
@@ -41,9 +43,9 @@ fun App() {
 
     val bottomNavItems = listOf(
         BottomNavItem("home", "Home", Icons.Default.Home),
-        BottomNavItem("calendar", "Calendar", Icons.Default.Event),
-        BottomNavItem("tasks", "Tasks", Icons.Default.Checklist),
-        BottomNavItem("ideas", "Ideas", Icons.Default.Lightbulb)
+        BottomNavItem("calendar", "Calendar", Icons.Default.CalendarMonth),
+        BottomNavItem("tasks", "Tasks", Icons.Default.CheckCircle),
+        BottomNavItem("ideas", "Ideas", Icons.Default.Star)
     )
 
     Scaffold(

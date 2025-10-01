@@ -7,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Star
@@ -43,7 +43,7 @@ fun App() {
 
     val bottomNavItems = listOf(
         BottomNavItem("home", "Home", Icons.Default.Home),
-        BottomNavItem("calendar", "Calendar", Icons.Default.CalendarMonth),
+        BottomNavItem("calendar", "Calendar", Icons.Default.DateRange),
         BottomNavItem("tasks", "Tasks", Icons.Default.CheckCircle),
         BottomNavItem("ideas", "Ideas", Icons.Default.Star)
     )
